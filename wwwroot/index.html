@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -5,20 +6,59 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Workers</title>
     <script src="https://unpkg.com/htmx.org@2.0.3"></script>
-</head>
-<body>
-    <h1>Add Worker</h1>
-    <form hx-post="/workers" hx-target="#workers" hx-swap="beforeend">
-        <input name="FullName" placeholder="Full Name" required>
-        <input name="Role" placeholder="Role" required>
-        <input type="number" name="Wage" placeholder="Wage" step="0.01" required>
-        <button type="submit">Add Worker</button>
-    </form>
 
-    <h1>Workers</h1>
-    <table>
-        <thead><tr><th>Name</th><th>Role</th><th>Wage</th></tr></thead>
-        <tbody id="workers" hx-get="/workers" hx-trigger="load"></tbody>
-    </table>
+    <style>
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: grid;
+            place-items: center;
+            background: #111;
+            color: white;
+            font-family: Arial;
+        }
+
+        main { width: 90%; max-width: 600px; }
+        h1 { text-align: center; }
+        form { display: grid; gap: 10px; margin-bottom: 30px; }
+
+        input, button {
+            padding: 10px;
+            border: 1px solid #333;
+            border-radius: 5px;
+        }
+
+        input { background: #222; color: white; }
+        button { background: #5555cc; color: white; cursor: pointer; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { padding: 10px; border-bottom: 1px solid #333; text-align: left; }
+    </style>
+</head>
+
+<body>
+    <main>
+        <h1>Add Worker</h1>
+
+        <form hx-post="/workers" hx-target="#workers" hx-swap="beforeend">
+            <input name="FullName" placeholder="Full Name" required>
+            <input name="Role" placeholder="Role" required>
+            <input type="number" name="Wage" placeholder="Wage" step="0.01" required>
+            <button type="submit">Add Worker</button>
+        </form>
+
+        <h1>Workers</h1>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Role</th>
+                    <th>Wage</th>
+                </tr>
+            </thead>
+            <tbody id="workers" hx-get="/workers" hx-trigger="load">
+            </tbody>
+        </table>
+    </main>
 </body>
 </html>
