@@ -13,10 +13,9 @@ Elle permet de gérer les travailleurs à travers deux opérations :
 
 ## Aperçu
 
-[Interface principale de l'application](https://github.com/NaarFenix/WorkersApp/blob/main/images/image1.png) ([image](https://github.com/NaarFenix/WorkersApp/raw/main/images/image1.png))
+![Interface de gestion des travailleurs](images/image1.png)
 
 *Figure 1 : Interface de gestion des travailleurs*
-
 ## Technologies utilisées
 
 - .NET 11 / ASP.NET Core
